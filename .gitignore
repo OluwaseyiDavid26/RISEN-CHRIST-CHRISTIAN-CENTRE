@@ -22,3 +22,6 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# APK is published as a GitHub release asset
+public/downloads/*.apk
