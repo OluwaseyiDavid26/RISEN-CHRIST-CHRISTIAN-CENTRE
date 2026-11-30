@@ -23,6 +23,7 @@ function Navbar() {
     { name: "Empire", path: "/empire" },
     { name: "Events", path: "/events" },
     { name: "Resources", path: "/resources" },
+    { name: "The App", path: "/app" },
   ];
 
   return (

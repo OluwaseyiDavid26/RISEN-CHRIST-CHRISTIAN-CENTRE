@@ -14,6 +14,7 @@ function Footer() {
 
   const connectLinks = [
     { name: "Resources", path: "/resources" },
+    { name: "The App", path: "/app" },
     { name: "Salvation", path: "/sinners" },
     { name: "Giving", path: "/giving" },
   ];

@@ -22,6 +22,7 @@
 //         <Route path="/resources" element={<Resources />} />
 //         <Route path="/sinners" element={<Sinner />} />
 //         <Route path="/giving" element={<Giving />} />
+        <Route path="/app" element={<AppPage />} />
 //       </Routes>
 //       <Footer />
 //     </BrowserRouter>
@@ -43,6 +44,7 @@ import Resources from "./Pages4/Resources.jsx";
 import Sinner from "./Pages5/Sinner.jsx";
 import Giving from "./Pages6/Giving.jsx";
 import ScrollToTop from "./Components/ScrollToTop.jsx";
+import AppPage from "./Pages/AppPage.jsx";
 
 // ✅ Add these imports for individual resource pages
 import VideoMessages from "./Pages4/VideoMessages.jsx";
@@ -81,6 +83,7 @@ function App() {
         <Route path="/resources" element={<Resources />} />
         <Route path="/sinners" element={<Sinner />} />
         <Route path="/giving" element={<Giving />} />
+        <Route path="/app" element={<AppPage />} />
         {/* ✅ Add these new routes */}
         <Route path="/video-messages" element={<VideoMessages />} />
         <Route path="/photo-gallery" element={<PhotoGallery />} />
