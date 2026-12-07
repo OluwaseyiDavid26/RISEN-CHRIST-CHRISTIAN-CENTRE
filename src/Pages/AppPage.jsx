@@ -21,7 +21,7 @@ const APK_URL =
   "https://github.com/OluwaseyiDavid26/RISEN-CHRIST-CHRISTIAN-CENTRE/releases/download/imperial-world-v1.0.0/the-imperial-world-v1.0.0.apk";
 const VERSION = "1.0.0";
 const SIZE = "55 MB";
-const RELEASED = "30 November 2026";
+const RELEASED = "7 December 2026";
 
 const features = [
   {
