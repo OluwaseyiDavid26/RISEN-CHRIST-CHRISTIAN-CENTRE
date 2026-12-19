@@ -22,8 +22,7 @@
 //         <Route path="/resources" element={<Resources />} />
 //         <Route path="/sinners" element={<Sinner />} />
 //         <Route path="/giving" element={<Giving />} />
-        <Route path="/app" element={<AppPage />} />
-        <Route path="/privacy" element={<Privacy />} />
+//         <Route path="/app" element={<AppPage />} />
 //       </Routes>
 //       <Footer />
 //     </BrowserRouter>
@@ -86,6 +85,7 @@ function App() {
         <Route path="/sinners" element={<Sinner />} />
         <Route path="/giving" element={<Giving />} />
         <Route path="/app" element={<AppPage />} />
+        <Route path="/privacy" element={<Privacy />} />
         {/* ✅ Add these new routes */}
         <Route path="/video-messages" element={<VideoMessages />} />
         <Route path="/photo-gallery" element={<PhotoGallery />} />
