@@ -18,10 +18,10 @@ import {
 } from "lucide-react";
 
 const APK_URL =
-  "https://github.com/OluwaseyiDavid26/RISEN-CHRIST-CHRISTIAN-CENTRE/releases/download/imperial-world-v1.0.1/the-imperial-world-v1.0.1.apk";
-const VERSION = "1.0.1";
+  "https://github.com/OluwaseyiDavid26/RISEN-CHRIST-CHRISTIAN-CENTRE/releases/download/imperial-world-v1.0.2/the-imperial-world-v1.0.2.apk";
+const VERSION = "1.0.2";
 const SIZE = "55 MB";
-const RELEASED = "7 December 2026";
+const RELEASED = "19 December 2026";
 
 const features = [
   {
@@ -70,7 +70,7 @@ const faqs = [
   },
   {
     q: "Do I need an account?",
-    a: "You can continue as a guest and read immediately. An account keeps your profile, groups, courses and saved work together on the device. A demo account is available for exploring the admin and teaching tools.",
+    a: "You can continue as a guest and read immediately. An account — by email or with Google — keeps your profile, notes, groups, courses and saved work synced to the cloud and across devices. A demo account (demo@theimperialworld.app / demo1234) is available for exploring the admin and teaching tools.",
   },
   {
     q: "Which Bible translations are included?",
