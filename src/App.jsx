@@ -23,6 +23,7 @@
 //         <Route path="/sinners" element={<Sinner />} />
 //         <Route path="/giving" element={<Giving />} />
         <Route path="/app" element={<AppPage />} />
+        <Route path="/privacy" element={<Privacy />} />
 //       </Routes>
 //       <Footer />
 //     </BrowserRouter>
@@ -45,6 +46,7 @@ import Sinner from "./Pages5/Sinner.jsx";
 import Giving from "./Pages6/Giving.jsx";
 import ScrollToTop from "./Components/ScrollToTop.jsx";
 import AppPage from "./Pages/AppPage.jsx";
+import Privacy from "./Pages/Privacy.jsx";
 
 // ✅ Add these imports for individual resource pages
 import VideoMessages from "./Pages4/VideoMessages.jsx";
