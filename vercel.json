@@ -1,6 +1,10 @@
 {
     "rewrites": [
         {
+            "source": "/imperial-world/latest.json",
+            "destination": "/api/imperial-world-release"
+        },
+        {
             "source": "/(.*)",
             "destination": "/index.html"
         }

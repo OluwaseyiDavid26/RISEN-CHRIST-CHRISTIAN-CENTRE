@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import {
   ArrowRight,
@@ -16,18 +16,21 @@ import {
   Users,
   Video,
 } from "lucide-react";
+import fallbackRelease from "../data/imperialWorldFallback.json";
+import { isImperialWorldRelease } from "../data/imperialWorldRelease";
 
-const APK_URL =
-  "https://github.com/OluwaseyiDavid26/RISEN-CHRIST-CHRISTIAN-CENTRE/releases/download/imperial-world-v1.0.2/the-imperial-world-v1.0.2.apk";
-const VERSION = "1.0.2";
-const SIZE = "55 MB";
-const RELEASED = "19 December 2026";
+const releaseDateFormat = new Intl.DateTimeFormat("en-GB", {
+  day: "numeric",
+  month: "long",
+  year: "numeric",
+  timeZone: "UTC",
+});
 
 const features = [
   {
     icon: BookOpen,
     title: "The whole Bible, offline",
-    body: "Read the King James and American Standard versions with no connection. Adjust type size, line spacing and reading themes.",
+    body: "Read the King James Version, American Standard Version and Berean Standard Bible offline. Adjust type size, line spacing and reading themes.",
   },
   {
     icon: CalendarDays,
@@ -52,14 +55,14 @@ const features = [
   {
     icon: Sparkles,
     title: "Knowledge Centre",
-    body: "Ask the study assistant, look up a word, explore the biblical lexicon or search the encyclopedia.",
+    body: "Look up a word, explore the biblical lexicon or search the encyclopedia.",
   },
 ];
 
 const stats = [
   { value: "66", label: "books" },
   { value: "1,189", label: "chapters" },
-  { value: "2", label: "translations" },
+  { value: "3", label: "offline translations" },
   { value: "0", label: "ads" },
 ];
 
@@ -70,11 +73,11 @@ const faqs = [
   },
   {
     q: "Do I need an account?",
-    a: "You can continue as a guest and read immediately. An account — by email or with Google — keeps your profile, notes, groups, courses and saved work synced to the cloud and across devices. A demo account (demo@theimperialworld.app / demo1234) is available for exploring the admin and teaching tools.",
+    a: "You can continue as a guest and read immediately. An account — by email or with Google — keeps your profile, notes, groups, courses and saved work synced to the cloud and across devices.",
   },
   {
     q: "Which Bible translations are included?",
-    a: "The King James Version and the American Standard Version. Both are in the public domain and may be shared freely. Copyrighted translations are not bundled.",
+    a: "The King James Version, American Standard Version and Berean Standard Bible are available offline. The reader links to other listed editions for online reading.",
   },
   {
     q: "Why does Android warn about installing?",
@@ -82,7 +85,7 @@ const faqs = [
   },
   {
     q: "Does it work offline?",
-    a: "Yes. Scripture, saved notes, plans and downloaded library resources work without a connection. Live sessions and the online study assistant need the internet.",
+    a: "Yes. Scripture, saved notes, plans and downloaded library resources work without a connection. Live sessions and online Bible editions need an internet connection.",
   },
 ];
 
@@ -132,6 +135,25 @@ function PhoneMockup() {
 
 export default function AppPage() {
   const [open, setOpen] = useState(null);
+  const [release, setRelease] = useState(fallbackRelease);
+
+  useEffect(() => {
+    const controller = new AbortController();
+    fetch("/imperial-world/latest.json", { signal: controller.signal })
+      .then((response) => (response.ok ? response.json() : null))
+      .then((latest) => {
+        if (isImperialWorldRelease(latest) && latest.versionCode >= fallbackRelease.versionCode) {
+          setRelease(latest);
+        }
+      })
+      .catch(() => {
+        // The page keeps its verified fallback release.
+      });
+    return () => controller.abort();
+  }, []);
+
+  const size = `${Math.round(release.sizeBytes / 1_000_000)} MB`;
+  const released = releaseDateFormat.format(new Date(release.releasedAt));
 
   return (
     <div className="bg-[#F7F5EF]">
@@ -163,7 +185,7 @@ export default function AppPage() {
 
             <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
               <a
-                href={APK_URL}
+                href={release.apkUrl}
                 download
                 className="group inline-flex items-center justify-center gap-3 rounded-xl bg-[#D4B56B] px-7 py-4 font-outfit text-sm font-semibold text-[#231A08] transition-all hover:bg-[#E3C985] hover:shadow-lg hover:shadow-[#D4B56B]/25 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D4B56B]"
               >
@@ -181,14 +203,14 @@ export default function AppPage() {
 
             <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-2 font-outfit text-[11px] text-white/45">
               <span className="flex items-center gap-1.5">
-                <Smartphone size={12} /> Version {VERSION}
+                <Smartphone size={12} /> Version {release.version}
               </span>
               <span className="h-3 w-px bg-white/15" />
-              <span>Android 8.0+</span>
+              <span>Android 7.0+</span>
               <span className="h-3 w-px bg-white/15" />
-              <span>{SIZE}</span>
+              <span>{size}</span>
               <span className="h-3 w-px bg-white/15" />
-              <span>Updated {RELEASED}</span>
+              <span>Updated {released}</span>
             </div>
 
             <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-3 border-t border-white/10 pt-6">
@@ -313,14 +335,14 @@ export default function AppPage() {
               are on iPhone, the app is not yet available — this release is Android only.
             </p>
             <a
-              href={APK_URL}
+              href={release.apkUrl}
               download
               className="mt-7 inline-flex items-center gap-2 rounded-xl bg-[#1E3A8A] px-6 py-3.5 font-outfit text-sm font-semibold text-white transition-colors hover:bg-[#16306F]"
             >
               <Download size={16} />
-              Download APK · {SIZE}
+              Download APK · {size}
             </a>
-            <p className="mt-3 font-outfit text-[10px] text-[#8A8F98]">Version {VERSION} · Updated {RELEASED}</p>
+            <p className="mt-3 font-outfit text-[10px] text-[#8A8F98]">Version {release.version} · Updated {released}</p>
           </div>
 
           <ol className="space-y-4">
@@ -335,7 +357,7 @@ export default function AppPage() {
               },
               {
                 title: "Sign in or continue as a guest",
-                body: "Use the demo account to explore every area, or create your own account. The Bible and both translations work immediately, even offline.",
+                body: "Sign in with email or Google, or start reading as a guest. The three offline Bible editions are ready to read.",
               },
             ].map((step, i) => (
               <li key={step.title} className="flex gap-5 rounded-2xl border border-[#E6E1D5] bg-white p-5">
@@ -402,7 +424,7 @@ export default function AppPage() {
             or an hour.
           </p>
           <a
-            href={APK_URL}
+            href={release.apkUrl}
             download
             className="mt-8 inline-flex items-center gap-2 rounded-xl bg-[#D4B56B] px-7 py-4 font-outfit text-sm font-semibold text-[#231A08] transition-colors hover:bg-[#E3C985]"
           >
