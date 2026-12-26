@@ -300,8 +300,7 @@ export default function AppPage() {
             <p className="mt-5 font-outfit text-[15px] leading-relaxed text-white/60">
               The Teaching Studio keeps sermons, Bible studies and articles in one place, with
               Scripture insertion and PDF export. Courses carry modules and lessons. The Knowledge
-              Centre brings a dictionary, lexicon, encyclopedia and an offline study assistant
-              alongside the text.
+              Centre brings a dictionary, lexicon and encyclopedia alongside the text.
             </p>
             <ul className="mt-7 space-y-3">
               {[
@@ -437,8 +436,7 @@ export default function AppPage() {
             <span className="flex items-center gap-1.5"><Mic size={12} /> Camera and mic only in live rooms</span>
           </div>
           <p className="mt-8 font-outfit text-[10px] text-white/30">
-            Scripture quotations are from the King James Version and American Standard Version,
-            both in the public domain. Read the{" "}
+            Read the{" "}
             <Link to="/privacy" className="underline hover:text-[#D4B56B]">privacy policy</Link>{" "}
             and{" "}
             <Link to="/terms" className="underline hover:text-[#D4B56B]">terms of use</Link>.
