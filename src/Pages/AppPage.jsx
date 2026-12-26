@@ -26,11 +26,14 @@ const releaseDateFormat = new Intl.DateTimeFormat("en-GB", {
   timeZone: "UTC",
 });
 
+const release108VersionCode = 9;
+
 const features = [
   {
     icon: BookOpen,
     title: "The whole Bible, offline",
     body: "Read the King James Version, American Standard Version and Berean Standard Bible offline. Adjust type size, line spacing and reading themes.",
+    body108: "Read the King James Version, original-spelling KJV 1611, American Standard Version and Berean Standard Bible offline.",
   },
   {
     icon: CalendarDays,
@@ -41,6 +44,7 @@ const features = [
     icon: Users,
     title: "Study groups",
     body: "Discuss passages, share lessons and pray together. Creators and moderators keep the space gracious.",
+    body108: "Join shared groups for Scripture discussion, lessons, reading assignments, schedules and resources. Sign in to take part across devices.",
   },
   {
     icon: Video,
@@ -50,7 +54,8 @@ const features = [
   {
     icon: Library,
     title: "Christian library",
-    body: "Public-domain classics and permitted study resources, with progress and offline downloads.",
+    body: "Read bundled Christian classics offline and keep track of your progress.",
+    body108: "Read bundled Christian classics offline. Sign in to read ministry publications online.",
   },
   {
     icon: Sparkles,
@@ -59,10 +64,10 @@ const features = [
   },
 ];
 
-const stats = [
+const stats = (offlineEditionCount) => [
   { value: "66", label: "books" },
   { value: "1,189", label: "chapters" },
-  { value: "3", label: "offline translations" },
+  { value: offlineEditionCount, label: "offline editions" },
   { value: "0", label: "ads" },
 ];
 
@@ -73,11 +78,13 @@ const faqs = [
   },
   {
     q: "Do I need an account?",
-    a: "You can continue as a guest and read immediately. An account — by email or with Google — keeps your profile, notes, groups, courses and saved work synced to the cloud and across devices.",
+    a: "Continue as a guest to begin reading. Sign in with email or Google to use your account and access your personal notes and saved work across devices.",
+    a108: "Continue as a guest to begin reading. Sign in with email or Google for shared study groups, Studio collaboration and online ministry publications.",
   },
   {
     q: "Which Bible translations are included?",
     a: "The King James Version, American Standard Version and Berean Standard Bible are available offline. The reader links to other listed editions for online reading.",
+    a108: "You can read four editions offline. Choose the King James Version, the original-spelling King James Version (1611), the American Standard Version or the Berean Standard Bible. Other listed editions require an internet connection.",
   },
   {
     q: "Why does Android warn about installing?",
@@ -85,7 +92,8 @@ const faqs = [
   },
   {
     q: "Does it work offline?",
-    a: "Yes. Scripture, saved notes, plans and downloaded library resources work without a connection. Live sessions and online Bible editions need an internet connection.",
+    a: "Yes. Bundled Bible editions and library books, saved notes and reading plans work offline. Live sessions and online Bible editions need an internet connection.",
+    a108: "Yes. The four bundled Bible editions, bundled library books, saved notes and reading plans work offline. Shared documents and groups, ministry publications, live sessions and online Bible editions need an internet connection.",
   },
 ];
 
@@ -152,6 +160,8 @@ export default function AppPage() {
     return () => controller.abort();
   }, []);
 
+  const hasRelease108Features = release.versionCode >= release108VersionCode;
+  const offlineEditionCount = hasRelease108Features ? 4 : 3;
   const size = `${Math.round(release.sizeBytes / 1_000_000)} MB`;
   const released = releaseDateFormat.format(new Date(release.releasedAt));
 
@@ -232,7 +242,7 @@ export default function AppPage() {
       {/* Stats */}
       <section className="border-b border-[#E6E1D5] bg-white">
         <div className="mx-auto grid max-w-7xl grid-cols-2 divide-x divide-[#EFEBE1] px-6 sm:grid-cols-4 lg:px-12">
-          {stats.map((s) => (
+          {stats(offlineEditionCount).map((s) => (
             <div key={s.label} className="px-4 py-8 text-center">
               <p className="font-playfair text-3xl font-bold text-[#0B1B33]">{s.value}</p>
               <p className="mt-1 font-outfit text-[10px] uppercase tracking-[0.18em] text-[#8A8F98]">{s.label}</p>
@@ -267,7 +277,7 @@ export default function AppPage() {
                 <f.icon size={19} className="text-[#D4B56B]" />
               </div>
               <h3 className="mt-5 font-playfair text-lg font-semibold text-[#0B1B33]">{f.title}</h3>
-              <p className="mt-2 font-outfit text-[13px] leading-relaxed text-[#5B6472]">{f.body}</p>
+              <p className="mt-2 font-outfit text-[13px] leading-relaxed text-[#5B6472]">{hasRelease108Features ? f.body108 ?? f.body : f.body}</p>
             </div>
           ))}
         </div>
@@ -306,7 +316,9 @@ export default function AppPage() {
               {[
                 "Highlight, note and bookmark as you read",
                 "Create and lead study groups with clear roles",
-                "Prepare and export teaching documents",
+                hasRelease108Features
+                  ? "Keep your original private and invite viewers or editors to a shared Studio copy"
+                  : "Prepare and export teaching documents",
                 "Build courses and review them before publication",
               ].map((item) => (
                 <li key={item} className="flex items-start gap-3 font-outfit text-[13px] text-white/70">
@@ -356,7 +368,7 @@ export default function AppPage() {
               },
               {
                 title: "Sign in or continue as a guest",
-                body: "Sign in with email or Google, or start reading as a guest. The three offline Bible editions are ready to read.",
+                body: `Sign in with email or Google, or start reading as a guest. You can read any of the ${offlineEditionCount} bundled Bible editions offline.`,
               },
             ].map((step, i) => (
               <li key={step.title} className="flex gap-5 rounded-2xl border border-[#E6E1D5] bg-white p-5">
@@ -398,7 +410,7 @@ export default function AppPage() {
                   />
                 </button>
                 {open === i ? (
-                  <p className="pb-5 pr-8 font-outfit text-[13px] leading-relaxed text-[#5B6472]">{faq.a}</p>
+                  <p className="pb-5 pr-8 font-outfit text-[13px] leading-relaxed text-[#5B6472]">{hasRelease108Features ? faq.a108 ?? faq.a : faq.a}</p>
                 ) : null}
               </div>
             ))}
